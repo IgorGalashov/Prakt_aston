@@ -3,6 +3,7 @@ package org.example.service;
 import org.example.dto.UserRequestDto;
 import org.example.dto.UserResponseDto;
 import org.example.entity.User;
+import org.example.event.UserEventProducer;
 import org.example.repository.UserRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -15,9 +16,11 @@ import java.util.List;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final UserEventProducer userEventProducer;
 
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, UserEventProducer userEventProducer) {
         this.userRepository = userRepository;
+        this.userEventProducer = userEventProducer;
     }
 
     @Transactional
@@ -27,6 +30,7 @@ public class UserService {
         }
         User user = new User(request.name().trim(), request.email().trim(), request.age());
         User savedUser = userRepository.save(user);
+        userEventProducer.sendUserCreated(savedUser.getEmail());
         return toResponseDto(savedUser);
     }
 
@@ -63,11 +67,12 @@ public class UserService {
 
     @Transactional
     public void deleteUser(Long id) {
-        if (!userRepository.existsById(id)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Пользователь с ID " + id + " не найден");
-        }
-        userRepository.deleteById(id);
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Пользователь с ID " + id + " не найден"));
+        userRepository.delete(user);
+        userEventProducer.sendUserDeleted(user.getEmail());
     }
+
 
     private UserResponseDto toResponseDto(User user) {
         return new UserResponseDto(
