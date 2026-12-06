@@ -29,10 +29,10 @@ public class EmailService {
 
         if (UserEventOperation.CREATE.equals(event.operation())) {
             subject = "Аккаунт создан";
-            text = "Здравствуйте! Ваш аккаунт " + event.email() + " успешно создан.";
+            text = "Здравствуйте! Ваш аккаунт на сайте ваш сайт был успешно создан.";
         } else if (UserEventOperation.DELETE.equals(event.operation())) {
             subject = "Аккаунт удалён";
-            text = "Ваш аккаунт " + event.email() + " был удалён.";
+            text = "Здравствуйте! Ваш аккаунт был удалён.";
         } else {
             log.warn("Неизвестная операция: {}", event.operation());
             return;
