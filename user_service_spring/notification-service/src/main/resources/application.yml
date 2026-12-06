@@ -1,0 +1,33 @@
+server:
+  port: 8081
+
+spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: notification-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: org.example.event.UserEvent
+        spring.json.trusted.packages: "*"
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    default-encoding: UTF-8
+
+app:
+  kafka:
+    topic: user-events
+  mail:
+    from: noreply@example.com
+    messages:
+      CREATE:
+        subject: Аккаунт создан
+        text: Здравствуйте! Ваш аккаунт на нашем сайте был успешно создан.
+      DELETE:
+        subject: Аккаунт удалён
+        text: Здравствуйте! Ваш аккаунт был удалён.

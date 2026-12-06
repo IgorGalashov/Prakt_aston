@@ -1,6 +1,25 @@
+
 package org.example.event;
 
-public final class UserEventOperation {
-    public static final String CREATE = "CREATE";
-    public static final String DELETE = "DELETE";
+/**
+ * Операции над пользователем, используемые в событиях Kafka.
+ */
+public enum UserEventOperation {
+
+    /** Создание пользователя */
+    CREATE("Создание пользователя"),
+
+    /** Удаление пользователя */
+    DELETE("Удаление пользователя");
+
+    /** Человекочитаемое описание операции */
+    private final String description;
+
+    UserEventOperation(String description) {
+        this.description = description;
+    }
+
+    public String getDescription() {
+        return description;
+    }
 }

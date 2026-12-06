@@ -1,6 +1,24 @@
+
 package org.example.event;
 
-public final class UserEventOperation {
-    public static final String CREATE = "CREATE";
-    public static final String DELETE = "DELETE";
+/**
+ * Тип операции над пользователем.
+ */
+public enum UserEventOperation {
+
+    /** Создание пользователя */
+    CREATE("Создание пользователя"),
+
+    /** Удаление пользователя */
+    DELETE("Удаление пользователя");
+
+    private final String description;
+
+    UserEventOperation(String description) {
+        this.description = description;
+    }
+
+    public String getDescription() {
+        return description;
+    }
 }
