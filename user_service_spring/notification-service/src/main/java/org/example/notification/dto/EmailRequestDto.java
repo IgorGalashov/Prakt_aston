@@ -17,11 +17,11 @@ import jakarta.validation.constraints.Pattern;
 public class EmailRequestDto {
 
     /**
-     * Код операции (CREATE, UPDATE, DELETE), определяющий шаблон письма.
+     * Код операции (CREATE или DELETE), определяющий шаблон письма.
      */
     @NotBlank(message = "Поле operation не должно быть пустым")
-    @Pattern(regexp = "^(CREATE|UPDATE)$",
-            message = "operation должен быть CREATE, UPDATE или DELETE")
+    @Pattern(regexp = "^(CREATE|DELETE)$",
+            message = "operation должен быть CREATE или DELETE")
     private String operation;
 
     /**
@@ -34,7 +34,7 @@ public class EmailRequestDto {
     /**
      * Возвращает код операции.
      *
-     * @return код операции (CREATE, UPDATE, DELETE)
+     * @return код операции (CREATE или DELETE)
      */
     public String getOperation() {
         return operation;
@@ -43,7 +43,7 @@ public class EmailRequestDto {
     /**
      * Устанавливает код операции.
      *
-     * @param operation код операции (CREATE, UPDATE, DELETE)
+     * @param operation код операции (CREATE или DELETE)
      */
     public void setOperation(String operation) {
         this.operation = operation;

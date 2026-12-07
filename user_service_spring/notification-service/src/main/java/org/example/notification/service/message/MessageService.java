@@ -22,7 +22,7 @@ public class MessageService {
     /**
      * Возвращает шаблон сообщения для операции.
      *
-     * @param operation код операции (CREATE/UPDATE/DELETE)
+     * @param operation код операции (CREATE/DELETE)
      * @return шаблон сообщения
      * @throws IllegalArgumentException если шаблон не задан в конфигурации
      */

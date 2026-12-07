@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
  * для отправки соответствующего email-уведомления.
  * <p>
  * События публикуются сервисом пользователей после фиксации транзакции
- * (создание, обновление или удаление аккаунта).
+ * (создание или удаление аккаунта).
  */
 @Component
 public class UserEventListener {
@@ -33,7 +33,7 @@ public class UserEventListener {
      * Обрабатывает событие о пользователе, полученное из Kafka.
      * <p>
      * По коду операции из события выбирается шаблон письма
-     * ({@code CREATE}, {@code UPDATE} или {@code DELETE})
+     * ({@code CREATE} или {@code DELETE})
      * и отправляется на адрес получателя.
      *
      * @param event событие о пользователе с кодом операции и email-адресом

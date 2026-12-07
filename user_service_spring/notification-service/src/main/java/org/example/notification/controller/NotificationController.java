@@ -28,7 +28,7 @@ public class NotificationController {
     /**
      * Отправляет письмо по событию пользователя.
      *
-     * @param request тип операции (CREATE/UPDATE/DELETE) и email получателя
+     * @param request тип операции (CREATE/DELETE) и email получателя
      * @return сообщение об успешной отправке
      */
     @PostMapping("/send")

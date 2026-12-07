@@ -19,13 +19,12 @@ public class EmailServiceImpl implements EmailService {
 
     private final JavaMailSender mailSender;
     private final MessageService messageService;
+    private final String from;
 
-    @Value("${app.mail.from}")
-    private String from;
-
-    public EmailServiceImpl(JavaMailSender mailSender, MessageService messageService) {
+    public EmailServiceImpl(JavaMailSender mailSender, MessageService messageService, @Value("${app.mail.from}")  String from) {
         this.mailSender = mailSender;
         this.messageService = messageService;
+        this.from = from;
     }
 
     @Override
