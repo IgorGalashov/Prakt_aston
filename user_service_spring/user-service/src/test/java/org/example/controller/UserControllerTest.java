@@ -1,4 +1,5 @@
 package org.example.controller;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.example.dto.UserRequestDto;
 import org.example.dto.UserResponseDto;
@@ -19,10 +20,10 @@ import java.util.List;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import static org.mockito.Mockito.never;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -32,20 +33,23 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @WebMvcTest(UserController.class)
 public class UserControllerTest {
+
     @Autowired
     private MockMvc mockMvc;
 
     @Autowired
     private ObjectMapper objectMapper;
+
     @MockitoBean
     private UserService userService;
 
     @Test
     @DisplayName("POST /api/users: создает пользователя и возвращает 201 Created с DTO")
-    void createUser_validRequest_shouldReturn201AndDto() throws Exception{
+    void createUser_validRequest_shouldReturn201AndDto() throws Exception {
         UserRequestDto requestDto = new UserRequestDto("Алексей Петров", "alex@example.com", 35);
         UserResponseDto response = new UserResponseDto(1L, "Алексей Петров", "alex@example.com", 35, LocalDateTime.now());
         when(userService.createUser(any(UserRequestDto.class))).thenReturn(response);
+
         mockMvc.perform(post("/api/users")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(requestDto)))
@@ -55,6 +59,7 @@ public class UserControllerTest {
                 .andExpect(jsonPath("$.email").value("alex@example.com"))
                 .andExpect(jsonPath("$.age").value(35));
     }
+
     @Test
     @DisplayName("GET /api/users/{id}: возвращает 200 OK и данные пользователя")
     void getUserById_existingId_shouldReturn200AndDto() throws Exception {
@@ -79,7 +84,7 @@ public class UserControllerTest {
     }
 
     @Test
-    @DisplayName("GET /api/users: возвращает 200 OK и JSON-массив пользователей")
+    @DisplayName("GET /api/users: возвращает 200 OK и HAL-коллекцию пользователей")
     void getAllUsers_shouldReturn200AndList() throws Exception {
         List<UserResponseDto> users = List.of(
                 new UserResponseDto(1L, "Алексей", "alex@example.com", 30, LocalDateTime.now()),
@@ -89,9 +94,10 @@ public class UserControllerTest {
 
         mockMvc.perform(get("/api/users"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(2))
-                .andExpect(jsonPath("$[0].name").value("Алексей"))
-                .andExpect(jsonPath("$[1].name").value("Елена"));
+                .andExpect(jsonPath("$._embedded.userResponseDtoList.length()").value(2))
+                .andExpect(jsonPath("$._embedded.userResponseDtoList[0].name").value("Алексей"))
+                .andExpect(jsonPath("$._embedded.userResponseDtoList[1].name").value("Елена"))
+                .andExpect(jsonPath("$._links.self.href").exists());
     }
 
     @Test

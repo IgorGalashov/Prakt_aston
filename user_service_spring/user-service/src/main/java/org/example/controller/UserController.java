@@ -9,7 +9,15 @@ import org.example.service.UserService;
 import org.springframework.hateoas.CollectionModel;
 import org.springframework.hateoas.EntityModel;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import java.util.List;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
@@ -30,12 +38,7 @@ public class UserController {
     public UserController(UserService userService) {
         this.userService = userService;
     }
-    /**
-     * Создаёт пользователя.
-     *
-     * @param request данные нового пользователя (валидируются аннотациями DTO)
-     * @return 201 Created с заголовком Location и телом-моделью нового пользователя
-     */
+
     @PostMapping
     @Operation(summary = "Создать пользователя",
             description = "Создаёт пользователя в БД и публикует событие CREATE в Kafka "
