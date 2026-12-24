@@ -31,6 +31,22 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         properties = {
                 "spring.mail.host=localhost",
                 "spring.mail.port=3025",
+                "app.mail.from=noreply@example.com",
+                "app.mail.messages.CREATE.subject=Аккаунт создан",
+                "app.mail.messages.CREATE.text=Здравствуйте! Ваш аккаунт на нашем сайте был успешно создан.",
+                "app.mail.messages.DELETE.subject=Аккаунт удалён",
+                "app.mail.messages.DELETE.text=Здравствуйте! Ваш аккаунт был удалён.",
+                "app.kafka.topic=user-events",
+                "spring.kafka.consumer.group-id=notification-test",
+                "spring.kafka.consumer.auto-offset-reset=earliest",
+                "spring.kafka.consumer.value-deserializer=org.springframework.kafka.support.serializer.ErrorHandlingDeserializer",
+                "spring.kafka.consumer.key-deserializer=org.apache.kafka.common.serialization.StringDeserializer",
+                "spring.kafka.consumer.properties.spring.deserializer.value.delegate.class=org.springframework.kafka.support.serializer.JsonDeserializer",
+                "spring.kafka.consumer.properties.spring.json.use.type.headers=false",
+                "spring.kafka.consumer.properties.spring.json.value.default.type=org.example.event.UserEvent",
+                "spring.kafka.consumer.properties.spring.json.trusted.packages=*",
+                "eureka.client.enabled=false",
+                "spring.cloud.config.enabled=false",
                 "spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}"
         }
 )

@@ -1,5 +1,12 @@
+
 spring:
   application:
     name: notification-service
   config:
-    import: "optional:configserver:http://localhost:8888"
+    import: "configserver:http://config-server:8888"
+  cloud:
+    config:
+      retry:
+        initial-interval: 3000
+        max-attempts: 10
+        max-interval: 10000
