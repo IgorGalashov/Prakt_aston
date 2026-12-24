@@ -7,7 +7,7 @@ server:
 
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/userdb
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/userdb
     username: user
     password: password
   jpa:
@@ -30,7 +30,6 @@ app:
 eureka:
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka
+      defaultZone: ${EUREKA_URI:http://localhost:8761}/eureka
   instance:
-    prefer-ip-address: false
-    hostname: localhost
+    prefer-ip-address: true
